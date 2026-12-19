@@ -955,6 +955,9 @@
                     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
                 }
             } catch (e) {}
+            if (window.cloudSave && !window.__isApplyingRemote) {
+      window.cloudSave(appData);
+    }
         }
 
         function resetFactoryData() {
