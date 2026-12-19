@@ -1956,6 +1956,16 @@
         } else {
             startApp();
         }
+        if (window.subscribeCloud) {
+  window.subscribeCloud(function (remoteData) {
+    window.__isApplyingRemote = true;
+    appData = Object.assign({}, appData, remoteData);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    if (typeof applyThemeAndHeader === 'function') applyThemeAndHeader();
+    if (typeof renderCurrentView === 'function') renderCurrentView();
+    window.__isApplyingRemote = false;
+  });
+}
     </script>
 </body>
 
