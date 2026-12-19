@@ -8,8 +8,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="EDS Valdemoro">
     <title>Ejército de Salvación · Cuerpo de Valdemoro</title>
-    <link rel="icon" id="dynamic-favicon" type="image/png" href="Logo%20Ejercito%20de%20salvaci%C3%B3n.png">
-    <link rel="apple-touch-icon" id="dynamic-apple-icon" href="Logo%20Ejercito%20de%20salvaci%C3%B3n.png">
+    <link rel="icon" id="dynamic-favicon" type="image/png" href="Logo%20Ejercito%20de%20salvaci%C3%B3n.png?v=3">
+    <link rel="apple-touch-icon" id="dynamic-apple-icon" sizes="180x180" href="Logo%20Ejercito%20de%20salvaci%C3%B3n.png?v=3">    
     <style>
         /* =====================================================================
            VARIABLES DE TEMA Y DISEÑO BASE
@@ -1027,16 +1027,16 @@
             return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
         }
 
-        function syncFavicon() {
-            try {
-                var fav = document.getElementById('dynamic-favicon');
-                var apple = document.getElementById('dynamic-apple-icon');
-                var custom = appData.config.customLogoUrl;
-                var href = custom || ('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(getOfficialCrestSvg()));
-                if (fav) fav.href = href;
-                if (apple) apple.href = href;
-            } catch (e) {}
-        }
+       function syncFavicon() {
+    try {
+        var fav = document.getElementById('dynamic-favicon');
+        var apple = document.getElementById('dynamic-apple-icon');
+        var custom = appData && appData.config && appData.config.customLogoUrl;
+        var href = custom || 'Logo%20Ejercito%20de%20salvaci%C3%B3n.png?v=3';
+        if (fav) fav.href = href;
+        if (apple) apple.href = href;
+    } catch (e) {}
+}
 
         // =====================================================================
         // 4. TEMA, ACCESO DE 3 NIVELES Y NAVEGACIÓN
@@ -1956,16 +1956,19 @@
         } else {
             startApp();
         }
-        if (window.subscribeCloud) {
-  window.subscribeCloud(function (remoteData) {
-    window.__isApplyingRemote = true;
-    appData = Object.assign({}, appData, remoteData);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-    if (typeof applyThemeAndHeader === 'function') applyThemeAndHeader();
-    if (typeof renderCurrentView === 'function') renderCurrentView();
-    window.__isApplyingRemote = false;
-  });
-}
+    window.initCloudSync = function () {
+    if (!window.subscribeCloud || window.__cloudSubscribed) return;
+    window.__cloudSubscribed = true;
+    window.subscribeCloud(function (remoteData) {
+        window.__isApplyingRemote = true;
+        appData = Object.assign({}, appData, remoteData);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch (e) {}
+        if (typeof applyThemeAndHeader === 'function') applyThemeAndHeader();
+        if (typeof renderCurrentView === 'function') renderCurrentView();
+        window.__isApplyingRemote = false;
+    });
+};  
+        
     </script>
 </body>
 
@@ -2002,6 +2005,6 @@
   const initialSnap = await getDoc(docRef);
   if (!initialSnap.exists() && window.appData) {
     await setDoc(docRef, window.appData);
-  }
+  } if (window.initCloudSync) window.initCloudSync();
 </script>
 </html>
