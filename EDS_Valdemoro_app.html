@@ -1013,12 +1013,12 @@
         }
 
         function getLogoMarkup() {
-            var custom = appData && appData.config && appData.config.customLogoUrl ? appData.config.customLogoUrl : '';
-            if (custom) {
-                return '<img src="' + custom + '" alt="Logo del Cuerpo de Valdemoro">';
-            }
-            return getOfficialCrestSvg();
-        }
+    var custom = appData && appData.config && appData.config.customLogoUrl ? appData.config.customLogoUrl : '';
+    if (custom) {
+        return '<img src="' + escapeHtml(custom) + '" alt="Logo del Cuerpo de Valdemoro">';
+    }
+    return '<img src="Logo%20Ejercito%20de%20salvaci%C3%B3n.png?v=2" alt="Logo del Cuerpo de Valdemoro">';
+}
 
         function getLockIconSvg(unlocked) {
             if (unlocked) {
