@@ -896,11 +896,11 @@
                     }
                 ],
                 events: [
-                    { id: 'ev-oracion', day: 'JUE', weekdayIndex: 4, month: 'SEM', title: 'Reunión de oración', time: '20:00', location: 'C/ Bretón de los Herreros 10, Valdemoro', category: 'Semanal', recurring: true },
-                    { id: 'ev-ninos', day: 'VIE', weekdayIndex: 5, month: 'SEM', title: 'Club de niños', time: '17:30', location: 'C/ Bretón de los Herreros 10, Valdemoro', category: 'Semanal', recurring: true },
-                    { id: 'ev-adolescentes', day: 'VIE', weekdayIndex: 5, month: 'SEM', title: 'Club de adolescentes', time: '17:30', location: 'C/ Bretón de los Herreros 10, Valdemoro', category: 'Semanal', recurring: true },
-                    { id: 'ev-juventud', day: 'VIE', weekdayIndex: 5, month: 'SEM', title: 'Juventud ON Fire', time: '19:30', location: 'C/ Bretón de los Herreros 10, Valdemoro', category: 'Semanal', recurring: true },
-                    { id: 'ev-santidad', day: 'DOM', weekdayIndex: 0, month: 'SEM', title: 'Reunión de santidad', time: '11:00', location: 'C/ Bretón de los Herreros 10, Valdemoro', category: 'Semanal', recurring: true }
+                    { id: 'ev-oracion', day: 'JUE', weekdayIndex: 4, month: 'SEM', title: 'Reunión de oración', time: '20:00', location: 'C/ Bretón de los Herreros 10, Valdemoro', category: 'Semanal', recurring: true, skippedDates: [] },
+                    { id: 'ev-ninos', day: 'VIE', weekdayIndex: 5, month: 'SEM', title: 'Club de niños', time: '17:30', location: 'C/ Bretón de los Herreros 10, Valdemoro', category: 'Semanal', recurring: true, skippedDates: [] },
+                    { id: 'ev-adolescentes', day: 'VIE', weekdayIndex: 5, month: 'SEM', title: 'Club de adolescentes', time: '17:30', location: 'C/ Bretón de los Herreros 10, Valdemoro', category: 'Semanal', recurring: true, skippedDates: [] },
+                    { id: 'ev-juventud', day: 'VIE', weekdayIndex: 5, month: 'SEM', title: 'Juventud ON Fire', time: '19:30', location: 'C/ Bretón de los Herreros 10, Valdemoro', category: 'Semanal', recurring: true, skippedDates: [] },
+                    { id: 'ev-santidad', day: 'DOM', weekdayIndex: 0, month: 'SEM', title: 'Reunión de santidad', time: '11:00', location: 'C/ Bretón de los Herreros 10, Valdemoro', category: 'Semanal', recurring: true, skippedDates: [] }
                 ],
                 prayers: [
                     {
@@ -956,8 +956,8 @@
                 }
             } catch (e) {}
             if (window.cloudSave && !window.__isApplyingRemote) {
-      window.cloudSave(appData);
-    }
+                window.cloudSave(appData);
+            }
         }
 
         function resetFactoryData() {
@@ -1013,12 +1013,12 @@
         }
 
         function getLogoMarkup() {
-    var custom = appData && appData.config && appData.config.customLogoUrl ? appData.config.customLogoUrl : '';
-    if (custom) {
-        return '<img src="' + escapeHtml(custom) + '" alt="Logo del Cuerpo de Valdemoro">';
-    }
-    return '<img src="Logo%20Ejercito%20de%20salvaci%C3%B3n.png?v=2" alt="Logo del Cuerpo de Valdemoro">';
-}
+            var custom = appData && appData.config && appData.config.customLogoUrl ? appData.config.customLogoUrl : '';
+            if (custom) {
+                return '<img src="' + escapeHtml(custom) + '" alt="Logo del Cuerpo de Valdemoro">';
+            }
+            return '<img src="Logo%20Ejercito%20de%20salvaci%C3%B3n.png?v=2" alt="Logo del Cuerpo de Valdemoro">';
+        }
 
         function getLockIconSvg(unlocked) {
             if (unlocked) {
@@ -1027,16 +1027,16 @@
             return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
         }
 
-       function syncFavicon() {
-    try {
-        var fav = document.getElementById('dynamic-favicon');
-        var apple = document.getElementById('dynamic-apple-icon');
-        var custom = appData && appData.config && appData.config.customLogoUrl;
-        var href = custom || 'Logo%20Ejercito%20de%20salvaci%C3%B3n.png?v=3';
-        if (fav) fav.href = href;
-        if (apple) apple.href = href;
-    } catch (e) {}
-}
+        function syncFavicon() {
+            try {
+                var fav = document.getElementById('dynamic-favicon');
+                var apple = document.getElementById('dynamic-apple-icon');
+                var custom = appData && appData.config && appData.config.customLogoUrl;
+                var href = custom || 'Logo%20Ejercito%20de%20salvaci%C3%B3n.png?v=3';
+                if (fav) fav.href = href;
+                if (apple) apple.href = href;
+            } catch (e) {}
+        }
 
         // =====================================================================
         // 4. TEMA, ACCESO DE 3 NIVELES Y NAVEGACIÓN
@@ -1071,7 +1071,6 @@
                 accessIcon.innerHTML = getLockIconSvg(true);
                 accessLabel.classList.remove('hidden');
             } else {
-                // Sin etiqueta visible en el estado normal de congregación
                 rolePill.className = 'badge-role hidden';
                 rolePill.textContent = '';
                 accessIcon.innerHTML = getLockIconSvg(false);
@@ -1244,6 +1243,9 @@
             var jsDay = dateObj.getDay();
             var tag = dayTagFromIndex(jsDay);
             return appData.events.filter(function (ev) {
+                if (Array.isArray(ev.skippedDates) && ev.skippedDates.indexOf(iso) !== -1) {
+                    return false;
+                }
                 if (ev.date) return ev.date === iso;
                 if (typeof ev.weekdayIndex === 'number') return ev.weekdayIndex === jsDay;
                 return (ev.day || '').toUpperCase().indexOf(tag) === 0;
@@ -1428,7 +1430,7 @@
                             (editable
                                 ? '<div style="display:flex; gap:4px;">' +
                                     '<button type="button" class="btn btn-outline btn-sm" onclick="startEditEvent(\'' + ev.id + '\')">Editar</button>' +
-                                    '<button type="button" class="btn btn-danger-soft" onclick="deleteEvent(\'' + ev.id + '\')">X</button>' +
+                                    '<button type="button" class="btn btn-danger-soft" onclick="deleteEvent(\'' + ev.id + '\', \'' + selectedCalendarDateStr + '\')">X</button>' +
                                   '</div>'
                                 : '') +
                         '</div>';
@@ -1444,6 +1446,13 @@
             var time = document.getElementById('ev-time').value.trim();
             var loc = document.getElementById('ev-loc').value.trim();
             if (!title || !time || !loc) return;
+
+            var existingEv = editingEventId
+                ? appData.events.find(function (ev) { return ev.id === editingEventId; })
+                : null;
+            var prevSkipped = (existingEv && Array.isArray(existingEv.skippedDates))
+                ? existingEv.skippedDates.slice()
+                : [];
 
             var payload;
             if (mode === 'once') {
@@ -1472,7 +1481,8 @@
                     time: time,
                     location: loc,
                     category: cat,
-                    recurring: true
+                    recurring: true,
+                    skippedDates: prevSkipped
                 };
             }
 
@@ -1489,9 +1499,28 @@
             renderCurrentView();
         }
 
-        function deleteEvent(id) {
+        function deleteEvent(id, occurrenceIso) {
             if (!canEditContent()) return;
-            appData.events = appData.events.filter(function (ev) { return ev.id !== id; });
+            var ev = appData.events.find(function (item) { return item.id === id; });
+
+            if (ev && !ev.date && occurrenceIso) {
+                var onlyThisWeek = window.confirm(
+                    '¿Eliminar solo el evento del ' + occurrenceIso + '?\n\n' +
+                    'Aceptar: solo esta semana.\nCancelar: eliminar toda la repetición semanal.'
+                );
+                if (onlyThisWeek) {
+                    if (!Array.isArray(ev.skippedDates)) ev.skippedDates = [];
+                    if (ev.skippedDates.indexOf(occurrenceIso) === -1) {
+                        ev.skippedDates.push(occurrenceIso);
+                    }
+                    saveData();
+                    renderCurrentView();
+                    showToast('Eliminado solo esta semana');
+                    return;
+                }
+            }
+
+            appData.events = appData.events.filter(function (item) { return item.id !== id; });
             if (editingEventId === id) editingEventId = null;
             saveData();
             renderCurrentView();
@@ -1956,23 +1985,22 @@
         } else {
             startApp();
         }
-    window.initCloudSync = function () {
-    if (!window.subscribeCloud || window.__cloudSubscribed) return;
-    window.__cloudSubscribed = true;
-    window.subscribeCloud(function (remoteData) {
-        window.__isApplyingRemote = true;
-        appData = Object.assign({}, appData, remoteData);
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch (e) {}
-        if (typeof applyThemeAndHeader === 'function') applyThemeAndHeader();
-        if (typeof renderCurrentView === 'function') renderCurrentView();
-        window.__isApplyingRemote = false;
-    });
-};  
-        
+        window.initCloudSync = function () {
+            if (!window.subscribeCloud || window.__cloudSubscribed) return;
+            window.__cloudSubscribed = true;
+            window.subscribeCloud(function (remoteData) {
+                window.__isApplyingRemote = true;
+                appData = Object.assign({}, appData, remoteData);
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch (e) {}
+                if (typeof applyThemeAndHeader === 'function') applyThemeAndHeader();
+                if (typeof renderCurrentView === 'function') renderCurrentView();
+                window.__isApplyingRemote = false;
+            });
+        };
     </script>
 </body>
 
-    <script type="module">
+<script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
   import {
     getFirestore, doc, getDoc, setDoc, onSnapshot
@@ -2007,4 +2035,4 @@
     await setDoc(docRef, window.appData);
   } if (window.initCloudSync) window.initCloudSync();
 </script>
-</html>
+</html>v
