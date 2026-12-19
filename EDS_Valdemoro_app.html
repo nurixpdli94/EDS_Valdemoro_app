@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0b2240">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Valdemoro">
+    <title>Ejército de Salvación · Cuerpo de Valdemoro</title>
+    <link rel="icon" id="dynamic-favicon" type="image/svg+xml" href="">
+    <link rel="apple-touch-icon" id="dynamic-apple-icon" href="">
+    <style>
+        /* =====================================================================
+           VARIABLES DE TEMA Y DISEÑO BASE
+           ===================================================================== */
+        :root {
+            --primary: #d32027;
+            --primary-dark: #a6161c;
+            --primary-light: #fef2f2;
+            --secondary: #0b2240;
+            --secondary-dark: #07162a;
+            --secondary-light: #eff6ff;
+            --accent: #f5c518;
+            --bg-frame: #cbd5e1;
+            --bg-app: #f4f6f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --radius: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-frame);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.45;
+        }
+
+        @media (min-width: 640px) {
+            body { padding: 16px; }
+        }
+
+        /* Marco móvil adaptable */
+        #app-shell {
+            width: 100%;
+            max-width: 430px;
+            height: 100vh;
+            height: 100dvh;
+            background: var(--bg-app);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @media (min-width: 640px) {
+            #app-shell {
+                height: 852px;
+                max-height: calc(100vh - 32px);
+                border-radius: 36px;
+                border: 8px solid #0f172a;
+                box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.35);
+            }
+        }
+
+        /* Cabecera superior */
+        #app-header {
+            background: var(--secondary);
+            color: #ffffff;
+            padding: calc(11px + env(safe-area-inset-top)) 14px 13px;
+            border-bottom: 4px solid var(--primary);
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            box-shadow: 0 6px 18px rgba(11, 34, 64, 0.2);
+            flex-shrink: 0;
+            z-index: 10;
+        }
+
+        .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            border: none;
+            color: inherit;
+            text-align: left;
+            cursor: pointer;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .crest-box {
+            width: 44px;
+            height: 44px;
+            background: #ffffff;
+            border-radius: 13px;
+            border: 2px solid var(--accent);
+            padding: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .crest-box svg,
+        .crest-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .badge-row {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .badge-gold {
+            background: var(--accent);
+            color: var(--secondary);
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 2px 7px;
+            border-radius: 999px;
+        }
+
+        .badge-role {
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 2px 7px;
+            border-radius: 999px;
+        }
+
+        .badge-role.is-collab {
+            background: #0284c7;
+        }
+
+        .brand-title {
+            font-size: 14.5px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .btn-lock {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            border-radius: 12px;
+            padding: 8px 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .btn-lock svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        /* Área principal desplazable */
+        #main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px 14px calc(92px + env(safe-area-inset-bottom));
+            -webkit-overflow-scrolling: touch;
+        }
+
+        #main-content::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Barra inferior fija de 5 pestañas */
+        #bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 3px calc(10px + env(safe-area-inset-bottom));
+            z-index: 20;
+            backdrop-filter: blur(8px);
+        }
+
+        .nav-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            padding: 5px 2px;
+            border-radius: 12px;
+            color: var(--text-muted);
+            font-size: 9.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s, color 0.15s;
+            min-width: 0;
+        }
+
+        .nav-btn span {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+
+        .nav-btn svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .nav-btn.active {
+            color: var(--secondary);
+            background: var(--secondary-light);
+            font-weight: 800;
+        }
+
+        .nav-btn.active svg {
+            color: var(--primary);
+        }
+
+        /* Tarjetas y utilidades */
+        .stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+
+        .card-accent-top { border-top: 4px solid var(--primary); }
+        .card-accent-left { border-left: 4px solid var(--primary); }
+        .card-navy-border { border: 2px solid rgba(11, 34, 64, 0.16); }
+
+        .section-title { font-size: 18px; font-weight: 800; color: var(--secondary); }
+        .section-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+        .card-title { font-size: 14px; font-weight: 800; color: var(--text); }
+        .card-meta { font-size: 11px; color: var(--text-muted); }
+        .card-text { font-size: 12.5px; color: #334155; }
+
+        .tag {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .tag-navy { background: var(--secondary-light); color: var(--secondary); }
+        .tag-gold { background: #fef9c3; color: #854d0e; }
+
+        /* Botones */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border: none;
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: opacity 0.15s, transform 0.1s;
+        }
+
+        .btn:active { transform: scale(0.98); }
+        .btn-full { width: 100%; }
+        .btn-primary { background: var(--primary); color: #ffffff; }
+        .btn-secondary { background: var(--secondary); color: var(--accent); }
+        .btn-outline { background: #f1f5f9; color: var(--secondary); }
+        .btn-sm { padding: 6px 10px; font-size: 11px; border-radius: 10px; }
+        .btn-danger-soft {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 6px 10px;
+            font-size: 11px;
+            border-radius: 10px;
+        }
+
+        /* Formularios */
+        .input, .select, .textarea {
+            width: 100%;
+            border: 1px solid var(--border);
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 9px 12px;
+            font-size: 12.5px;
+            font-family: inherit;
+            color: var(--text);
+            outline: none;
+        }
+
+        .input:focus, .select:focus, .textarea:focus {
+            border-color: var(--secondary);
+            background: #ffffff;
+        }
+
+        .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .field-label { display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 4px; }
+
+        /* Portada central */
+        .cover-hero {
+            background: linear-gradient(155deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+            color: #ffffff;
+            border-radius: 24px;
+            padding: 20px 16px;
+            text-align: center;
+            border-bottom: 5px solid var(--primary);
+            box-shadow: 0 12px 24px rgba(11, 34, 64, 0.22);
+        }
+
+        .cover-crest {
+            width: 112px;
+            height: 122px;
+            margin: 0 auto 12px;
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 10px;
+            border: 3px solid var(--accent);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .cover-crest svg,
+        .cover-crest img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .address-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            padding: 7px 12px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(245, 197, 24, 0.5);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .schedule-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 9px 10px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            font-size: 12px;
+        }
+
+        .schedule-day {
+            background: var(--secondary);
+            color: var(--accent);
+            font-weight: 800;
+            font-size: 10px;
+            padding: 4px 7px;
+            border-radius: 8px;
+            min-width: 42px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        /* Calendario */
+        .view-toggle {
+            display: inline-flex;
+            background: #e2e8f0;
+            padding: 3px;
+            border-radius: 12px;
+            gap: 2px;
+            flex-shrink: 0;
+        }
+
+        .view-toggle button {
+            border: none;
+            background: transparent;
+            color: #475569;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 6px 11px;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+        .view-toggle button.active {
+            background: #ffffff;
+            color: var(--secondary);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+        }
+
+        .cal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .cal-nav-btn {
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            color: var(--secondary);
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            font-weight: 800;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .cal-weekdays,
+        .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            text-align: center;
+        }
+
+        .cal-weekdays span {
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--text-muted);
+            padding-bottom: 2px;
+        }
+
+        .cal-cell {
+            height: 44px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            background: #f8fafc;
+            color: #1e293b;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            cursor: pointer;
+        }
+
+        .cal-cell.empty {
+            background: transparent;
+            cursor: default;
+        }
+
+        .cal-cell.today {
+            background: #fef9c3;
+            border-color: var(--accent);
+            color: var(--secondary);
+            font-weight: 800;
+        }
+
+        .cal-cell.selected {
+            background: var(--secondary);
+            color: var(--accent);
+            border-color: var(--secondary);
+            font-weight: 800;
+        }
+
+        .cal-dots {
+            display: flex;
+            gap: 2px;
+            height: 6px;
+            align-items: center;
+        }
+
+        .dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--primary);
+        }
+
+        .dot.special {
+            background: var(--secondary);
+        }
+
+        .cal-cell.selected .dot { background: var(--accent); }
+        .cal-cell.selected .dot.special { background: #ffffff; }
+
+        .event-card {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .event-badge {
+            min-width: 54px;
+            background: var(--secondary);
+            color: #ffffff;
+            border-bottom: 4px solid var(--primary);
+            border-radius: 14px;
+            padding: 8px 4px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .event-badge .eb-top {
+            display: block;
+            font-size: 9px;
+            font-weight: 800;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        .event-badge .eb-main {
+            display: block;
+            font-size: 15px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-top: 2px;
+        }
+
+        /* Oración y RRSS */
+        .btn-pray {
+            border: 1px solid var(--border);
+            background: #f1f5f9;
+            color: #334155;
+            border-radius: 12px;
+            padding: 7px 12px;
+            font-size: 12px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .btn-pray.prayed {
+            background: var(--secondary);
+            border-color: var(--secondary);
+            color: var(--accent);
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            text-decoration: none;
+            color: inherit;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 12px 14px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+        }
+
+        .social-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-weight: 800;
+            font-size: 12px;
+        }
+
+        /* Modales y Toast */
+        .modal-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 50;
+        }
+
+        .modal-backdrop.hidden,
+        .hidden {
+            display: none !important;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            width: 100%;
+            max-width: 360px;
+            max-height: 88%;
+            overflow-y: auto;
+            border-radius: 24px;
+            padding: 20px;
+            border-top: 5px solid var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-icon-ghost {
+            background: transparent;
+            border: none;
+            color: #334155;
+            cursor: pointer;
+            padding: 2px 6px;
+            font-size: 20px;
+            line-height: 1;
+        }
+
+        #toast {
+            position: absolute;
+            bottom: 78px;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: #0f172a;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 10px 16px;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s, transform 0.2s;
+            z-index: 60;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .color-swatch {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 14px;
+        }
+
+        .color-swatch.active {
+            outline: 3px solid var(--secondary);
+            outline-offset: 2px;
+        }
+
+        #error-fallback {
+            padding: 22px;
+            text-align: center;
+            background: #ffffff;
+            border-radius: 20px;
+            border: 2px solid var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <div id="app-shell">
+        <!-- Cabecera superior -->
+        <header id="app-header">
+            <div class="header-row">
+                <button type="button" class="header-brand" onclick="switchTab('cover')" title="Ir a la Portada">
+                    <div id="header-crest" class="crest-box"></div>
+                    <div style="min-width:0;">
+                        <div class="badge-row">
+                            <span class="badge-gold">Sangre y Fuego</span>
+                            <span id="role-pill" class="badge-role hidden"></span>
+                        </div>
+                        <div id="display-header-title" class="brand-title">Ejército de Salvación · Cuerpo de Valdemoro</div>
+                    </div>
+                </button>
+                <button type="button" id="access-btn" class="btn-lock" onclick="handleAccessButtonClick()" aria-label="Acceso gestión">
+                    <span id="access-icon"></span>
+                    <span id="access-label" class="hidden">Salir</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Contenido dinámico -->
+        <main id="main-content">
+            <div style="text-align:center; padding:36px 14px; color:#64748b; font-size:13px;">
+                Cargando...
+            </div>
+        </main>
+
+        <!-- Barra inferior fija: 1.Calendario, 2.Anuncios especiales, 3.Portada (centro), 4.Motivos de oración, 5.RRSS -->
+        <nav id="bottom-nav" aria-label="Navegación principal">
+            <button type="button" class="nav-btn" id="nav-calendar" onclick="switchTab('calendar')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>Calendario</span>
+            </button>
+            <button type="button" class="nav-btn" id="nav-announcements" onclick="switchTab('announcements')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+                <span>Anuncios</span>
+            </button>
+            <button type="button" class="nav-btn active" id="nav-cover" onclick="switchTab('cover')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+                <span>Portada</span>
+            </button>
+            <button type="button" class="nav-btn" id="nav-prayer" onclick="switchTab('prayer')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-4.35-9-8.5C1.3 9.7 2.8 6 6.5 6c2 0 3.5 1.1 4.5 2.5C12 7.1 13.5 6 15.5 6c3.7 0 5.2 3.7 3.5 6.5-2.5 4.15-7 8.5-7 8.5z"/></svg>
+                <span>Oración</span>
+            </button>
+            <button type="button" class="nav-btn" id="nav-social" onclick="switchTab('social')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                <span>RRSS</span>
+            </button>
+        </nav>
+
+        <!-- Notificación flotante -->
+        <div id="toast" role="status" aria-live="polite">Guardado</div>
+
+        <!-- Modal de PIN (Colaborador o Administrador) -->
+        <div id="pin-modal" class="modal-backdrop hidden">
+            <div class="modal-box">
+                <div style="text-align:center; margin-bottom:14px;">
+                    <h3 style="font-size:17px; font-weight:800; color:var(--secondary);">Acceso de gestión</h3>
+                    <p class="section-sub">Introduce tu PIN de colaborador o administrador.</p>
+                </div>
+                <form onsubmit="verifyAccessPin(event)" class="stack">
+                    <input type="password" id="pin-input" class="input" inputmode="numeric" maxlength="8" required placeholder="PIN" style="text-align:center; letter-spacing:0.25em; font-weight:800; font-size:16px;">
+                    <p id="pin-error-msg" class="hidden" style="color:var(--primary); font-size:11.5px; font-weight:700; text-align:center;">PIN incorrecto. Inténtalo de nuevo.</p>
+                    <div class="form-grid-2">
+                        <button type="button" class="btn btn-outline" onclick="closePinModal()">Cancelar</button>
+                        <button type="submit" class="btn btn-secondary">Entrar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal de detalle de anuncio especial -->
+        <div id="detail-modal" class="modal-backdrop hidden">
+            <div class="modal-box stack">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span class="tag tag-gold">Anuncio especial</span>
+                    <button type="button" class="btn-icon-ghost" onclick="closeDetailModal()" aria-label="Cerrar">&times;</button>
+                </div>
+                <h3 id="modal-title" style="font-size:18px; font-weight:800; color:var(--text);"></h3>
+                <p id="modal-date" class="card-meta"></p>
+                <p id="modal-body" class="card-text" style="white-space:pre-line;"></p>
+                <button type="button" class="btn btn-secondary btn-full" onclick="closeDetailModal()">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // 1. PROTECCIÓN GLOBAL CONTRA PANTALLA EN BLANCO
+        // =====================================================================
+        window.onerror = function (msg) {
+            try {
+                var main = document.getElementById('main-content');
+                if (main) {
+                    main.innerHTML =
+                        '<div id="error-fallback">' +
+                            '<h3 style="color:#d32027; margin-bottom:8px;">Aviso</h3>' +
+                            '<p style="font-size:12px; color:#475569; margin-bottom:14px;">Ha ocurrido un error inesperado (' + escapeHtml(String(msg || 'error')) + '). Puedes recuperar la vista con un toque.</p>' +
+                            '<button type="button" class="btn btn-primary btn-full" onclick="resetFactoryData()">Recuperar aplicación</button>' +
+                        '</div>';
+                }
+            } catch (e) {}
+            return false;
+        };
+
+        // =====================================================================
+        // 2. ALMACENAMIENTO SEGURO (eds_valdemoro_pwa_v14)
+        // =====================================================================
+        var STORAGE_KEY = 'eds_valdemoro_pwa_v14';
+        var memoryFallbackStore = null;
+
+        var THEME_PALETTES = [
+            {
+                name: 'Oficial (Azul Marino + Rojo + Amarillo)',
+                primary: '#d32027',
+                primaryDark: '#a6161c',
+                primaryLight: '#fef2f2',
+                secondary: '#0b2240',
+                secondaryDark: '#07162a',
+                secondaryLight: '#eff6ff',
+                accent: '#f5c518'
+            },
+            {
+                name: 'Azul Marino Intenso',
+                primary: '#0b2240',
+                primaryDark: '#07162a',
+                primaryLight: '#eff6ff',
+                secondary: '#07162a',
+                secondaryDark: '#040d19',
+                secondaryLight: '#eff6ff',
+                accent: '#f5c518'
+            },
+            {
+                name: 'Rojo Institucional Intenso',
+                primary: '#d32027',
+                primaryDark: '#a6161c',
+                primaryLight: '#fef2f2',
+                secondary: '#8f1318',
+                secondaryDark: '#6b0e12',
+                secondaryLight: '#fef2f2',
+                accent: '#f5c518'
+            }
+        ];
+
+        function getDefaultData() {
+            return {
+                adminPin: '1904',
+                collabPin: '2026',
+                config: {
+                    title: 'Ejército de Salvación · Cuerpo de Valdemoro',
+                    subtitle: 'Cuerpo de Valdemoro · Sangre y Fuego',
+                    address: 'C/ Bretón de los Herreros 10, Valdemoro',
+                    themeIndex: 0,
+                    customLogoUrl: '',
+                    socials: [
+                        { id: 'soc-fb', name: 'Facebook', desc: 'Comunidad y noticias en Facebook', url: 'https://www.facebook.com/EjercitoDeSalvacionEspana', badge: 'FB' },
+                        { id: 'soc-ig', name: 'Instagram', desc: 'Fotos y novedades en Instagram', url: 'https://www.instagram.com/ejercitodesalvacionespana/', badge: 'IG' },
+                        { id: 'soc-yt', name: 'YouTube', desc: 'Mensajes y transmisiones en YouTube', url: 'https://www.youtube.com/@EjercitoDeSalvacionEspana', badge: 'YT' },
+                        { id: 'soc-web', name: 'WhatsApp / Web', desc: 'Página oficial en España', url: 'https://www.ejercitodesalvacion.es/', badge: 'WEB' }
+                    ]
+                },
+                announcements: [
+                    {
+                        id: 'ann-adviento-4',
+                        title: '4.º Domingo de Adviento',
+                        date: '20 de diciembre de 2026 · 11:00',
+                        summary: 'Te esperamos este domingo para celebrar juntos el 4.º Domingo de Adviento en nuestra reunión de santidad.',
+                        details: 'El domingo 20 de diciembre de 2026 a las 11:00 celebramos el 4.º Domingo de Adviento en C/ Bretón de los Herreros 10, Valdemoro. Ven con tu familia y amigos.'
+                    },
+                    {
+                        id: 'ann-bienvenida',
+                        title: '¡Bienvenido al Cuerpo de Valdemoro!',
+                        date: 'Aviso general',
+                        summary: 'Aquí puedes consultar nuestros horarios semanales, anuncios especiales, redes y compartir tus motivos de oración.',
+                        details: 'Somos una comunidad abierta a todas las familias de Valdemoro. Nos reunimos en C/ Bretón de los Herreros 10. ¡Será una alegría saludarte personalmente!'
+                    }
+                ],
+                events: [
+                    { id: 'ev-oracion', day: 'JUE', weekdayIndex: 4, month: 'SEM', title: 'Reunión de oración', time: '20:00', location: 'C/ Bretón de los Herreros 10, Valdemoro', category: 'Semanal', recurring: true },
+                    { id: 'ev-ninos', day: 'VIE', weekdayIndex: 5, month: 'SEM', title: 'Club de niños', time: '17:30', location: 'C/ Bretón de los Herreros 10, Valdemoro', category: 'Semanal', recurring: true },
+                    { id: 'ev-adolescentes', day: 'VIE', weekdayIndex: 5, month: 'SEM', title: 'Club de adolescentes', time: '17:30', location: 'C/ Bretón de los Herreros 10, Valdemoro', category: 'Semanal', recurring: true },
+                    { id: 'ev-juventud', day: 'VIE', weekdayIndex: 5, month: 'SEM', title: 'Juventud ON Fire', time: '19:30', location: 'C/ Bretón de los Herreros 10, Valdemoro', category: 'Semanal', recurring: true },
+                    { id: 'ev-santidad', day: 'DOM', weekdayIndex: 0, month: 'SEM', title: 'Reunión de santidad', time: '11:00', location: 'C/ Bretón de los Herreros 10, Valdemoro', category: 'Semanal', recurring: true }
+                ],
+                prayers: [
+                    {
+                        id: 'pr-1',
+                        author: 'Familia Valdemoro',
+                        text: 'Oremos por las familias de Valdemoro y por la celebración de este 4.º Domingo de Adviento.',
+                        time: 'Hoy',
+                        prayingCount: 18,
+                        userPrayed: false
+                    },
+                    {
+                        id: 'pr-2',
+                        author: 'Anónimo',
+                        text: 'Pido oración por paz, salud y fortaleza para quienes atraviesan momentos difíciles.',
+                        time: 'Ayer',
+                        prayingCount: 24,
+                        userPrayed: false
+                    }
+                ]
+            };
+        }
+
+        function cloneData(obj) {
+            return JSON.parse(JSON.stringify(obj));
+        }
+
+        function loadData() {
+            var base = getDefaultData();
+            try {
+                if (typeof window.localStorage !== 'undefined') {
+                    var raw = window.localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        var parsed = JSON.parse(raw);
+                        if (parsed && typeof parsed === 'object' && parsed.config && Array.isArray(parsed.events) && Array.isArray(parsed.announcements) && Array.isArray(parsed.prayers)) {
+                            if (!parsed.collabPin) parsed.collabPin = '2026';
+                            if (!parsed.adminPin) parsed.adminPin = '1904';
+                            memoryFallbackStore = cloneData(parsed);
+                            return parsed;
+                        }
+                    }
+                }
+            } catch (e) {}
+            if (memoryFallbackStore) return cloneData(memoryFallbackStore);
+            memoryFallbackStore = cloneData(base);
+            return base;
+        }
+
+        function saveData() {
+            memoryFallbackStore = cloneData(appData);
+            try {
+                if (typeof window.localStorage !== 'undefined') {
+                    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+                }
+            } catch (e) {}
+        }
+
+        function resetFactoryData() {
+            appData = getDefaultData();
+            memoryFallbackStore = cloneData(appData);
+            try {
+                if (typeof window.localStorage !== 'undefined') {
+                    window.localStorage.removeItem(STORAGE_KEY);
+                    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+                }
+            } catch (e) {}
+            editingEventId = null;
+            editingAnnId = null;
+            activeTab = 'cover';
+            applyThemeAndHeader();
+            renderCurrentView();
+            showToast('Datos restablecidos');
+        }
+
+        // Estado de la aplicación
+        var appData = loadData();
+        var accessLevel = 'public'; // 'public' | 'collab' | 'admin'
+        var activeTab = 'cover';
+        var calendarViewMode = 'list'; // 'list' | 'month'
+        var currentCalendarDate = new Date();
+        var selectedCalendarDateStr = toDateISO(new Date());
+        var editingEventId = null;
+        var editingAnnId = null;
+
+        function canEditContent() {
+            return accessLevel === 'collab' || accessLevel === 'admin';
+        }
+
+        function isAdmin() {
+            return accessLevel === 'admin';
+        }
+
+        // =====================================================================
+        // 3. ESCUDO ROJO OFICIAL SVG E ICONOS
+        // =====================================================================
+        function getOfficialCrestSvg() {
+            return '' +
+                '<svg viewBox="0 0 220 245" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Escudo Oficial Ejército de Salvación">' +
+                    '<path d="M110 8 C92 26, 62 38, 34 32 C22 29, 12 36, 16 48 C28 84, 30 132, 18 168 C14 182, 22 194, 36 196 C66 200, 92 214, 110 236 C128 214, 154 200, 184 196 C198 194, 206 182, 202 168 C190 132, 192 84, 204 48 C208 36, 198 29, 186 32 C158 38, 128 26, 110 8 Z" fill="#d32027"/>' +
+                    '<path d="M110 20 C93 36, 65 46, 39 41 C31 39, 25 44, 28 52 C39 86, 40 130, 29 164 C26 174, 32 183, 42 185 C70 189, 94 202, 110 221 C126 202, 150 189, 178 185 C188 183, 194 174, 191 164 C180 130, 181 86, 192 52 C195 44, 189 39, 181 41 C155 46, 127 36, 110 20 Z" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round"/>' +
+                    '<path d="M110 27 C95 42, 69 51, 45 47 C38 45, 33 49, 36 56 C46 88, 47 129, 37 161 C34 169, 39 177, 48 179 C73 183, 95 195, 110 212 C125 195, 147 183, 172 179 C181 177, 186 169, 183 161 C173 129, 174 88, 184 56 C187 49, 182 45, 175 47 C151 51, 125 42, 110 27 Z" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linejoin="round"/>' +
+                    '<g transform="rotate(-17 110 116)">' +
+                        '<text x="110" y="88" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="27">EJÉRCITO</text>' +
+                        '<text x="108" y="117" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="25">DE</text>' +
+                        '<text x="112" y="148" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="26">SALVACIÓN</text>' +
+                    '</g>' +
+                '</svg>';
+        }
+
+        function getLogoMarkup() {
+            var custom = appData && appData.config && appData.config.customLogoUrl ? appData.config.customLogoUrl : '';
+            if (custom) {
+                return '<img src="' + custom + '" alt="Logo del Cuerpo de Valdemoro">';
+            }
+            return getOfficialCrestSvg();
+        }
+
+        function getLockIconSvg(unlocked) {
+            if (unlocked) {
+                return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>';
+            }
+            return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+        }
+
+        function syncFavicon() {
+            try {
+                var fav = document.getElementById('dynamic-favicon');
+                var apple = document.getElementById('dynamic-apple-icon');
+                var custom = appData.config.customLogoUrl;
+                var href = custom || ('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(getOfficialCrestSvg()));
+                if (fav) fav.href = href;
+                if (apple) apple.href = href;
+            } catch (e) {}
+        }
+
+        // =====================================================================
+        // 4. TEMA, ACCESO DE 3 NIVELES Y NAVEGACIÓN
+        // =====================================================================
+        function applyThemeAndHeader() {
+            var pal = THEME_PALETTES[appData.config.themeIndex] || THEME_PALETTES[0];
+            var st = document.documentElement.style;
+            st.setProperty('--primary', pal.primary);
+            st.setProperty('--primary-dark', pal.primaryDark);
+            st.setProperty('--primary-light', pal.primaryLight);
+            st.setProperty('--secondary', pal.secondary);
+            st.setProperty('--secondary-dark', pal.secondaryDark);
+            st.setProperty('--secondary-light', pal.secondaryLight);
+            st.setProperty('--accent', pal.accent);
+
+            document.title = appData.config.title || 'Ejército de Salvación · Cuerpo de Valdemoro';
+            document.getElementById('header-crest').innerHTML = getLogoMarkup();
+            document.getElementById('display-header-title').textContent = appData.config.title;
+
+            var rolePill = document.getElementById('role-pill');
+            var accessIcon = document.getElementById('access-icon');
+            var accessLabel = document.getElementById('access-label');
+
+            if (accessLevel === 'admin') {
+                rolePill.textContent = 'Admin';
+                rolePill.className = 'badge-role';
+                accessIcon.innerHTML = getLockIconSvg(true);
+                accessLabel.classList.remove('hidden');
+            } else if (accessLevel === 'collab') {
+                rolePill.textContent = 'Colaborador';
+                rolePill.className = 'badge-role is-collab';
+                accessIcon.innerHTML = getLockIconSvg(true);
+                accessLabel.classList.remove('hidden');
+            } else {
+                // Sin etiqueta visible en el estado normal de congregación
+                rolePill.className = 'badge-role hidden';
+                rolePill.textContent = '';
+                accessIcon.innerHTML = getLockIconSvg(false);
+                accessLabel.classList.add('hidden');
+            }
+
+            syncFavicon();
+        }
+
+        function handleAccessButtonClick() {
+            if (accessLevel !== 'public') {
+                accessLevel = 'public';
+                editingEventId = null;
+                editingAnnId = null;
+                applyThemeAndHeader();
+                renderCurrentView();
+                showToast('Sesión cerrada');
+            } else {
+                openPinModal();
+            }
+        }
+
+        function openPinModal() {
+            document.getElementById('pin-input').value = '';
+            document.getElementById('pin-error-msg').classList.add('hidden');
+            document.getElementById('pin-modal').classList.remove('hidden');
+            setTimeout(function () {
+                var el = document.getElementById('pin-input');
+                if (el) el.focus();
+            }, 80);
+        }
+
+        function closePinModal() {
+            document.getElementById('pin-modal').classList.add('hidden');
+        }
+
+        function verifyAccessPin(e) {
+            e.preventDefault();
+            var pin = document.getElementById('pin-input').value.trim();
+            if (pin === appData.adminPin) {
+                accessLevel = 'admin';
+                closePinModal();
+                applyThemeAndHeader();
+                renderCurrentView();
+                showToast('Acceso Administrador activo');
+            } else if (pin === appData.collabPin) {
+                accessLevel = 'collab';
+                closePinModal();
+                applyThemeAndHeader();
+                renderCurrentView();
+                showToast('Acceso Colaborador activo');
+            } else {
+                document.getElementById('pin-error-msg').classList.remove('hidden');
+            }
+        }
+
+        function switchTab(tab) {
+            activeTab = tab;
+            var order = ['calendar', 'announcements', 'cover', 'prayer', 'social'];
+            order.forEach(function (id) {
+                var btn = document.getElementById('nav-' + id);
+                if (btn) btn.classList.toggle('active', id === tab);
+            });
+            renderCurrentView();
+            try { document.getElementById('main-content').scrollTop = 0; } catch (e) {}
+        }
+
+        function renderCurrentView() {
+            var container = document.getElementById('main-content');
+            if (!container) return;
+            try {
+                if (activeTab === 'cover') renderCover(container);
+                else if (activeTab === 'calendar') renderCalendar(container);
+                else if (activeTab === 'announcements') renderAnnouncements(container);
+                else if (activeTab === 'prayer') renderPrayerWall(container);
+                else if (activeTab === 'social') renderSocials(container);
+                else renderCover(container);
+            } catch (err) {
+                window.onerror(err && err.message ? err.message : 'Error de renderizado');
+            }
+        }
+
+        // =====================================================================
+        // 5. PORTADA (Pestaña central)
+        // =====================================================================
+        function getWeeklySummaryRows() {
+            return appData.events.filter(function (ev) { return !ev.date; }).slice(0, 6);
+        }
+
+        function renderCover(container) {
+            var c = appData.config;
+            var rows = getWeeklySummaryRows();
+
+            container.innerHTML =
+                '<div class="stack">' +
+                    '<section class="cover-hero">' +
+                        '<div class="cover-crest">' + getLogoMarkup() + '</div>' +
+                        '<span class="badge-gold">Sangre y Fuego</span>' +
+                        '<h1 style="font-size:20px; font-weight:800; margin-top:8px;">' + escapeHtml(c.title) + '</h1>' +
+                        '<p style="font-size:13px; font-weight:700; color:var(--accent); margin-top:3px;">' + escapeHtml(c.subtitle) + '</p>' +
+                        '<div class="address-pill">' +
+                            '<span>&#128205;</span>' +
+                            '<span>' + escapeHtml(c.address) + '</span>' +
+                        '</div>' +
+                        '<div class="form-grid-2" style="margin-top:14px;">' +
+                            '<button type="button" class="btn btn-primary" onclick="switchTab(\'calendar\')">Calendario</button>' +
+                            '<button type="button" class="btn" style="background:var(--accent); color:var(--secondary);" onclick="switchTab(\'announcements\')">Anuncios</button>' +
+                        '</div>' +
+                    '</section>' +
+
+                    '<section class="card card-accent-left stack">' +
+                        '<div>' +
+                            '<h2 class="card-title">Actividades semanales</h2>' +
+                            '<p class="card-meta">' + escapeHtml(c.address) + '</p>' +
+                        '</div>' +
+                        '<div class="stack" style="gap:7px;">' +
+                            (rows.length === 0
+                                ? '<p class="card-meta">Consulta el calendario para ver las próximas actividades.</p>'
+                                : rows.map(function (r) {
+                                    return '<div class="schedule-item">' +
+                                        '<div style="display:flex; align-items:center; gap:8px;">' +
+                                            '<span class="schedule-day">' + escapeHtml(r.day || 'SEM') + '</span>' +
+                                            '<strong>' + escapeHtml(r.title) + '</strong>' +
+                                        '</div>' +
+                                        '<span style="font-weight:800; color:var(--primary);">' + escapeHtml(r.time) + '</span>' +
+                                    '</div>';
+                                }).join('')) +
+                        '</div>' +
+                    '</section>' +
+
+                    (isAdmin() ? renderAdminPanel() : '') +
+                '</div>';
+        }
+
+        // =====================================================================
+        // 6. CALENDARIO (Listado + Mes, editable por Colaborador y Admin)
+        // =====================================================================
+        function toDateISO(d) {
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+
+        function setCalendarViewMode(mode) {
+            calendarViewMode = mode;
+            renderCurrentView();
+        }
+
+        function changeCalendarMonth(delta) {
+            currentCalendarDate = new Date(currentCalendarDate.getFullYear(), currentCalendarDate.getMonth() + delta, 1);
+            renderCurrentView();
+        }
+
+        function goToCalendarToday() {
+            var today = new Date();
+            currentCalendarDate = new Date(today.getFullYear(), today.getMonth(), 1);
+            selectedCalendarDateStr = toDateISO(today);
+            renderCurrentView();
+        }
+
+        function selectCalendarDay(isoStr) {
+            selectedCalendarDateStr = isoStr;
+            renderCurrentView();
+        }
+
+        function dayTagFromIndex(jsDay) {
+            return ['DOM', 'LUN', 'MAR', 'MIE', 'JUE', 'VIE', 'SAB'][jsDay];
+        }
+
+        function getEventsOnDate(dateObj) {
+            var iso = toDateISO(dateObj);
+            var jsDay = dateObj.getDay();
+            var tag = dayTagFromIndex(jsDay);
+            return appData.events.filter(function (ev) {
+                if (ev.date) return ev.date === iso;
+                if (typeof ev.weekdayIndex === 'number') return ev.weekdayIndex === jsDay;
+                return (ev.day || '').toUpperCase().indexOf(tag) === 0;
+            });
+        }
+
+        function toggleEventFormMode() {
+            var modeEl = document.getElementById('ev-mode');
+            var recBox = document.getElementById('ev-recurring-box');
+            var dateBox = document.getElementById('ev-date-box');
+            if (!modeEl || !recBox || !dateBox) return;
+            if (modeEl.value === 'once') {
+                recBox.classList.add('hidden');
+                dateBox.classList.remove('hidden');
+            } else {
+                recBox.classList.remove('hidden');
+                dateBox.classList.add('hidden');
+            }
+        }
+
+        function startEditEvent(id) {
+            if (!canEditContent()) return;
+            editingEventId = id;
+            renderCurrentView();
+            try { document.getElementById('main-content').scrollTop = 0; } catch (e) {}
+        }
+
+        function cancelEditEvent() {
+            editingEventId = null;
+            renderCurrentView();
+        }
+
+        function renderCalendar(container) {
+            var editable = canEditContent();
+            var editingEv = editingEventId ? appData.events.find(function (ev) { return ev.id === editingEventId; }) : null;
+            var isOnce = editingEv && !!editingEv.date;
+
+            var html = '<div class="stack">' +
+                '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">' +
+                    '<div>' +
+                        '<h2 class="section-title">Calendario</h2>' +
+                        '<p class="section-sub">' + escapeHtml(appData.config.address) + '</p>' +
+                    '</div>' +
+                    '<div class="view-toggle" role="group" aria-label="Tipo de vista de calendario">' +
+                        '<button type="button" class="' + (calendarViewMode === 'list' ? 'active' : '') + '" onclick="setCalendarViewMode(\'list\')">Listado</button>' +
+                        '<button type="button" class="' + (calendarViewMode === 'month' ? 'active' : '') + '" onclick="setCalendarViewMode(\'month\')">Mes</button>' +
+                    '</div>' +
+                '</div>';
+
+            if (editable) {
+                html += '<section class="card card-navy-border stack">' +
+                    '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+                        '<h3 class="card-title">' + (editingEv ? 'Editar evento' : 'Añadir actividad o evento') + '</h3>' +
+                        (editingEv ? '<button type="button" class="btn btn-outline btn-sm" onclick="cancelEditEvent()">Cancelar</button>' : '') +
+                    '</div>' +
+                    '<form onsubmit="handleSaveEvent(event)" class="stack" style="gap:8px;">' +
+                        '<input type="text" id="ev-title" class="input" required placeholder="Nombre del evento o actividad" value="' + escapeHtml(editingEv ? editingEv.title : '') + '">' +
+                        '<select id="ev-mode" class="select" onchange="toggleEventFormMode()">' +
+                            '<option value="recurring"' + (!isOnce ? ' selected' : '') + '>Semanal recurrente</option>' +
+                            '<option value="once"' + (isOnce ? ' selected' : '') + '>Fecha concreta</option>' +
+                        '</select>' +
+                        '<div id="ev-recurring-box" class="form-grid-2' + (isOnce ? ' hidden' : '') + '">' +
+                            '<select id="ev-day" class="select">' +
+                                ['LUN', 'MAR', 'MIE', 'JUE', 'VIE', 'SAB', 'DOM'].map(function (d) {
+                                    var names = { LUN: 'Lunes', MAR: 'Martes', MIE: 'Miércoles', JUE: 'Jueves', VIE: 'Viernes', SAB: 'Sábado', DOM: 'Domingo' };
+                                    var sel = (editingEv && !isOnce ? editingEv.day === d : d === 'JUE') ? ' selected' : '';
+                                    return '<option value="' + d + '"' + sel + '>' + names[d] + '</option>';
+                                }).join('') +
+                            '</select>' +
+                            '<input type="text" id="ev-category" class="input" placeholder="Categoría" value="' + escapeHtml(editingEv && !isOnce ? (editingEv.category || 'Semanal') : '') + '">' +
+                        '</div>' +
+                        '<div id="ev-date-box" class="' + (!isOnce ? 'hidden' : '') + '">' +
+                            '<input type="date" id="ev-date" class="input" value="' + escapeHtml(isOnce ? editingEv.date : selectedCalendarDateStr) + '">' +
+                        '</div>' +
+                        '<div class="form-grid-2">' +
+                            '<input type="text" id="ev-time" class="input" required placeholder="Hora (ej. 18:00)" value="' + escapeHtml(editingEv ? editingEv.time : '') + '">' +
+                            '<input type="text" id="ev-loc" class="input" required placeholder="Lugar" value="' + escapeHtml(editingEv ? editingEv.location : appData.config.address) + '">' +
+                        '</div>' +
+                        '<button type="submit" class="btn btn-secondary btn-full">' + (editingEv ? 'Guardar cambios' : 'Guardar en calendario') + '</button>' +
+                    '</form>' +
+                '</section>';
+            }
+
+            html += (calendarViewMode === 'month') ? renderMonthCalendarView(editable) : renderListCalendarView(editable);
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function renderListCalendarView(editable) {
+            if (appData.events.length === 0) {
+                return '<div class="card" style="text-align:center; color:var(--text-muted); font-size:12px;">No hay actividades registradas.</div>';
+            }
+            return '<div class="stack">' + appData.events.map(function (ev) {
+                var topLabel = ev.date ? (ev.date.slice(5, 7) + '/' + ev.date.slice(2, 4)) : (ev.month || 'SEM');
+                var mainLabel = ev.date ? ev.date.slice(8, 10) : (ev.day || '');
+                return '<div class="card event-card">' +
+                    '<div class="event-badge">' +
+                        '<span class="eb-top">' + escapeHtml(topLabel) + '</span>' +
+                        '<span class="eb-main">' + escapeHtml(mainLabel) + '</span>' +
+                    '</div>' +
+                    '<div style="flex:1; min-width:0;" class="stack">' +
+                        '<div style="gap:3px;" class="stack">' +
+                            '<span class="tag" style="align-self:flex-start;">' + escapeHtml(ev.category || (ev.date ? 'Fecha concreta' : 'Semanal')) + '</span>' +
+                            '<h3 class="card-title">' + escapeHtml(ev.title) + '</h3>' +
+                            '<p class="card-meta">' + escapeHtml(ev.time) + ' • ' + escapeHtml(ev.location) + '</p>' +
+                        '</div>' +
+                        (editable
+                            ? '<div style="display:flex; gap:6px;">' +
+                                '<button type="button" class="btn btn-outline btn-sm" onclick="startEditEvent(\'' + ev.id + '\')">Editar</button>' +
+                                '<button type="button" class="btn btn-danger-soft" onclick="deleteEvent(\'' + ev.id + '\')">Eliminar</button>' +
+                              '</div>'
+                            : '') +
+                    '</div>' +
+                '</div>';
+            }).join('') + '</div>';
+        }
+
+        function renderMonthCalendarView(editable) {
+            var year = currentCalendarDate.getFullYear();
+            var month = currentCalendarDate.getMonth();
+            var monthNames = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+            var firstOfMonth = new Date(year, month, 1);
+            var leadingBlanks = (firstOfMonth.getDay() + 6) % 7;
+            var totalDays = new Date(year, month + 1, 0).getDate();
+            var todayIso = toDateISO(new Date());
+
+            var cellsHtml = '';
+            for (var b = 0; b < leadingBlanks; b++) {
+                cellsHtml += '<div class="cal-cell empty"></div>';
+            }
+
+            for (var d = 1; d <= totalDays; d++) {
+                var dayObj = new Date(year, month, d);
+                var dayIso = toDateISO(dayObj);
+                var dayEvents = getEventsOnDate(dayObj);
+                var cls = 'cal-cell';
+                if (dayIso === selectedCalendarDateStr) cls += ' selected';
+                else if (dayIso === todayIso) cls += ' today';
+
+                var dots = dayEvents.slice(0, 3).map(function (ev) {
+                    return '<span class="dot' + (ev.date ? ' special' : '') + '"></span>';
+                }).join('');
+
+                cellsHtml += '<button type="button" class="' + cls + '" onclick="selectCalendarDay(\'' + dayIso + '\')">' +
+                    '<span>' + d + '</span>' +
+                    '<div class="cal-dots">' + dots + '</div>' +
+                '</button>';
+            }
+
+            var selParts = selectedCalendarDateStr.split('-').map(Number);
+            var selDateObj = new Date(selParts[0], selParts[1] - 1, selParts[2]);
+            var selEvents = getEventsOnDate(selDateObj);
+            var weekDayNames = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+            var selTitle = weekDayNames[selDateObj.getDay()] + ' ' + selParts[2] + ' de ' + monthNames[selParts[1] - 1];
+
+            return '<section class="card stack">' +
+                '<div class="cal-header">' +
+                    '<div style="display:flex; align-items:center; gap:6px;">' +
+                        '<button type="button" class="cal-nav-btn" onclick="changeCalendarMonth(-1)" aria-label="Mes anterior">&lsaquo;</button>' +
+                        '<strong style="font-size:14px; color:var(--secondary); min-width:124px; text-align:center;">' + monthNames[month] + ' ' + year + '</strong>' +
+                        '<button type="button" class="cal-nav-btn" onclick="changeCalendarMonth(1)" aria-label="Mes siguiente">&rsaquo;</button>' +
+                    '</div>' +
+                    '<button type="button" class="btn btn-outline btn-sm" onclick="goToCalendarToday()">Hoy</button>' +
+                '</div>' +
+                '<div class="cal-weekdays"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>' +
+                '<div class="cal-grid">' + cellsHtml + '</div>' +
+            '</section>' +
+            '<section class="card card-accent-left stack">' +
+                '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+                    '<h4 class="card-title" style="color:var(--secondary);">' + selTitle + '</h4>' +
+                    '<span class="tag tag-navy">' + selEvents.length + (selEvents.length === 1 ? ' actividad' : ' actividades') + '</span>' +
+                '</div>' +
+                (selEvents.length === 0
+                    ? '<p class="card-meta" style="text-align:center; padding:8px;">Sin actividades programadas este día.</p>'
+                    : selEvents.map(function (ev) {
+                        return '<div class="schedule-item" style="align-items:flex-start;">' +
+                            '<div>' +
+                                '<span class="tag" style="margin-bottom:4px;">' + escapeHtml(ev.category || (ev.date ? 'Fecha concreta' : 'Semanal')) + '</span>' +
+                                '<div style="font-weight:800; color:var(--text);">' + escapeHtml(ev.title) + '</div>' +
+                                '<div class="card-meta">' + escapeHtml(ev.time) + ' • ' + escapeHtml(ev.location) + '</div>' +
+                            '</div>' +
+                            (editable
+                                ? '<div style="display:flex; gap:4px;">' +
+                                    '<button type="button" class="btn btn-outline btn-sm" onclick="startEditEvent(\'' + ev.id + '\')">Editar</button>' +
+                                    '<button type="button" class="btn btn-danger-soft" onclick="deleteEvent(\'' + ev.id + '\')">X</button>' +
+                                  '</div>'
+                                : '') +
+                        '</div>';
+                    }).join('')) +
+            '</section>';
+        }
+
+        function handleSaveEvent(e) {
+            e.preventDefault();
+            if (!canEditContent()) return;
+            var title = document.getElementById('ev-title').value.trim();
+            var mode = document.getElementById('ev-mode').value;
+            var time = document.getElementById('ev-time').value.trim();
+            var loc = document.getElementById('ev-loc').value.trim();
+            if (!title || !time || !loc) return;
+
+            var payload;
+            if (mode === 'once') {
+                var dateVal = document.getElementById('ev-date').value;
+                if (!dateVal) return;
+                payload = {
+                    id: editingEventId || ('ev-' + Date.now()),
+                    date: dateVal,
+                    title: title,
+                    time: time,
+                    location: loc,
+                    category: 'Fecha concreta',
+                    recurring: false
+                };
+                selectedCalendarDateStr = dateVal;
+            } else {
+                var dayCode = document.getElementById('ev-day').value;
+                var mapIdx = { DOM: 0, LUN: 1, MAR: 2, MIE: 3, JUE: 4, VIE: 5, SAB: 6 };
+                var cat = document.getElementById('ev-category').value.trim() || 'Semanal';
+                payload = {
+                    id: editingEventId || ('ev-' + Date.now()),
+                    day: dayCode,
+                    weekdayIndex: mapIdx[dayCode],
+                    month: 'SEM',
+                    title: title,
+                    time: time,
+                    location: loc,
+                    category: cat,
+                    recurring: true
+                };
+            }
+
+            if (editingEventId) {
+                appData.events = appData.events.map(function (ev) { return ev.id === editingEventId ? payload : ev; });
+                editingEventId = null;
+                showToast('Evento actualizado');
+            } else {
+                appData.events.unshift(payload);
+                showToast('Evento añadido');
+            }
+
+            saveData();
+            renderCurrentView();
+        }
+
+        function deleteEvent(id) {
+            if (!canEditContent()) return;
+            appData.events = appData.events.filter(function (ev) { return ev.id !== id; });
+            if (editingEventId === id) editingEventId = null;
+            saveData();
+            renderCurrentView();
+            showToast('Evento eliminado');
+        }
+
+        // =====================================================================
+        // 7. ANUNCIOS ESPECIALES (Editable por Colaborador y Admin)
+        // =====================================================================
+        function startEditAnnouncement(id) {
+            if (!canEditContent()) return;
+            editingAnnId = id;
+            renderCurrentView();
+            try { document.getElementById('main-content').scrollTop = 0; } catch (e) {}
+        }
+
+        function cancelEditAnnouncement() {
+            editingAnnId = null;
+            renderCurrentView();
+        }
+
+        function renderAnnouncements(container) {
+            var editable = canEditContent();
+            var editingAnn = editingAnnId ? appData.announcements.find(function (a) { return a.id === editingAnnId; }) : null;
+
+            var html = '<div class="stack">' +
+                '<div>' +
+                    '<h2 class="section-title">Anuncios especiales</h2>' +
+                    '<p class="section-sub">Avisos destacados del Cuerpo de Valdemoro.</p>' +
+                '</div>';
+
+            if (editable) {
+                html += '<section class="card card-navy-border stack">' +
+                    '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+                        '<h3 class="card-title">' + (editingAnn ? 'Editar anuncio' : 'Nuevo anuncio especial') + '</h3>' +
+                        (editingAnn ? '<button type="button" class="btn btn-outline btn-sm" onclick="cancelEditAnnouncement()">Cancelar</button>' : '') +
+                    '</div>' +
+                    '<form onsubmit="handleSaveAnnouncement(event)" class="stack" style="gap:8px;">' +
+                        '<input type="text" id="ann-title" class="input" required placeholder="Título del anuncio" value="' + escapeHtml(editingAnn ? editingAnn.title : '') + '">' +
+                        '<input type="text" id="ann-date" class="input" placeholder="Fecha o aviso" value="' + escapeHtml(editingAnn ? editingAnn.date : 'Anuncio especial') + '">' +
+                        '<textarea id="ann-summary" class="textarea" rows="2" required placeholder="Resumen breve...">' + escapeHtml(editingAnn ? editingAnn.summary : '') + '</textarea>' +
+                        '<textarea id="ann-details" class="textarea" rows="2" placeholder="Detalle completo (opcional)...">' + escapeHtml(editingAnn ? (editingAnn.details || '') : '') + '</textarea>' +
+                        '<button type="submit" class="btn btn-secondary btn-full">' + (editingAnn ? 'Guardar cambios' : 'Publicar anuncio') + '</button>' +
+                    '</form>' +
+                '</section>';
+            }
+
+            if (appData.announcements.length === 0) {
+                html += '<div class="card" style="text-align:center; color:var(--text-muted); font-size:12px;">No hay anuncios especiales publicados.</div>';
+            } else {
+                appData.announcements.forEach(function (a) {
+                    html += '<article class="card stack" style="gap:7px;">' +
+                        '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+                            '<span class="tag tag-gold">Anuncio especial</span>' +
+                            '<span class="card-meta">' + escapeHtml(a.date) + '</span>' +
+                        '</div>' +
+                        '<h3 class="card-title">' + escapeHtml(a.title) + '</h3>' +
+                        '<p class="card-text">' + escapeHtml(a.summary) + '</p>' +
+                        '<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; padding-top:4px;">' +
+                            '<button type="button" class="btn btn-outline btn-sm" onclick="openAnnouncementDetail(\'' + a.id + '\')">Leer más</button>' +
+                            (editable
+                                ? '<div style="display:flex; gap:6px;">' +
+                                    '<button type="button" class="btn btn-outline btn-sm" onclick="startEditAnnouncement(\'' + a.id + '\')">Editar</button>' +
+                                    '<button type="button" class="btn btn-danger-soft" onclick="deleteAnnouncement(\'' + a.id + '\')">Eliminar</button>' +
+                                  '</div>'
+                                : '') +
+                        '</div>' +
+                    '</article>';
+                });
+            }
+
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function handleSaveAnnouncement(e) {
+            e.preventDefault();
+            if (!canEditContent()) return;
+            var title = document.getElementById('ann-title').value.trim();
+            var date = document.getElementById('ann-date').value.trim() || 'Anuncio especial';
+            var summary = document.getElementById('ann-summary').value.trim();
+            var details = document.getElementById('ann-details').value.trim() || summary;
+            if (!title || !summary) return;
+
+            var payload = {
+                id: editingAnnId || ('ann-' + Date.now()),
+                title: title,
+                date: date,
+                summary: summary,
+                details: details
+            };
+
+            if (editingAnnId) {
+                appData.announcements = appData.announcements.map(function (a) { return a.id === editingAnnId ? payload : a; });
+                editingAnnId = null;
+                showToast('Anuncio actualizado');
+            } else {
+                appData.announcements.unshift(payload);
+                showToast('Anuncio publicado');
+            }
+
+            saveData();
+            renderCurrentView();
+        }
+
+        function deleteAnnouncement(id) {
+            if (!canEditContent()) return;
+            appData.announcements = appData.announcements.filter(function (a) { return a.id !== id; });
+            if (editingAnnId === id) editingAnnId = null;
+            saveData();
+            renderCurrentView();
+            showToast('Anuncio eliminado');
+        }
+
+        function openAnnouncementDetail(id) {
+            var item = appData.announcements.find(function (a) { return a.id === id; });
+            if (!item) return;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-date').textContent = item.date;
+            document.getElementById('modal-body').textContent = item.details || item.summary;
+            document.getElementById('detail-modal').classList.remove('hidden');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detail-modal').classList.add('hidden');
+        }
+
+        // =====================================================================
+        // 8. MOTIVOS DE ORACIÓN (Participativo para todos; borrado solo Admin)
+        // =====================================================================
+        function renderPrayerWall(container) {
+            var html = '<div class="stack">' +
+                '<div>' +
+                    '<h2 class="section-title">Motivos de oración</h2>' +
+                    '<p class="section-sub">Comparte una petición y acompáñanos pulsando "Orando".</p>' +
+                '</div>' +
+                '<section class="card card-accent-top stack">' +
+                    '<h3 class="card-title">Enviar un motivo de oración</h3>' +
+                    '<form onsubmit="handleAddPrayer(event)" class="stack" style="gap:8px;">' +
+                        '<input type="text" id="prayer-author" class="input" maxlength="40" placeholder="Tu nombre (opcional)">' +
+                        '<textarea id="prayer-text" class="textarea" rows="3" required placeholder="Escribe tu motivo de oración..."></textarea>' +
+                        '<button type="submit" class="btn btn-primary btn-full">Compartir motivo de oración</button>' +
+                    '</form>' +
+                '</section>';
+
+            if (appData.prayers.length === 0) {
+                html += '<div class="card" style="text-align:center; color:var(--text-muted); font-size:12px;">Aún no hay peticiones registradas.</div>';
+            } else {
+                appData.prayers.forEach(function (p) {
+                    var count = typeof p.prayingCount === 'number' ? p.prayingCount : 0;
+                    html += '<article class="card stack" style="gap:8px;">' +
+                        '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+                            '<strong style="font-size:13px; color:var(--secondary);">' + escapeHtml(p.author || 'Anónimo') + '</strong>' +
+                            '<span class="card-meta">' + escapeHtml(p.time || 'Hoy') + '</span>' +
+                        '</div>' +
+                        '<p class="card-text" style="white-space:pre-line;">' + escapeHtml(p.text) + '</p>' +
+                        '<div style="display:flex; justify-content:space-between; align-items:center; padding-top:4px;">' +
+                            '<button type="button" class="btn-pray ' + (p.userPrayed ? 'prayed' : '') + '" onclick="togglePraying(\'' + p.id + '\')">' +
+                                '<span>&#128591;</span>' +
+                                '<span>Orando</span>' +
+                                '<span>(' + count + ')</span>' +
+                            '</button>' +
+                            (isAdmin() ? '<button type="button" class="btn btn-danger-soft" onclick="deletePrayer(\'' + p.id + '\')">Eliminar</button>' : '') +
+                        '</div>' +
+                    '</article>';
+                });
+            }
+
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function handleAddPrayer(e) {
+            e.preventDefault();
+            var author = (document.getElementById('prayer-author').value || '').trim() || 'Anónimo';
+            var text = (document.getElementById('prayer-text').value || '').trim();
+            if (!text) return;
+
+            appData.prayers.unshift({
+                id: 'pr-' + Date.now(),
+                author: author,
+                text: text,
+                time: 'Ahora mismo',
+                prayingCount: 1,
+                userPrayed: true
+            });
+            saveData();
+            renderCurrentView();
+            showToast('Motivo de oración enviado');
+        }
+
+        function togglePraying(id) {
+            var item = appData.prayers.find(function (p) { return p.id === id; });
+            if (!item) return;
+            var current = typeof item.prayingCount === 'number' ? item.prayingCount : 0;
+            if (item.userPrayed) {
+                item.userPrayed = false;
+                item.prayingCount = Math.max(0, current - 1);
+            } else {
+                item.userPrayed = true;
+                item.prayingCount = current + 1;
+            }
+            saveData();
+            renderCurrentView();
+        }
+
+        function deletePrayer(id) {
+            if (!isAdmin()) return;
+            appData.prayers = appData.prayers.filter(function (p) { return p.id !== id; });
+            saveData();
+            renderCurrentView();
+            showToast('Petición eliminada');
+        }
+
+        // =====================================================================
+        // 9. RRSS (Editable solo por Admin)
+        // =====================================================================
+        function getBadgePalette(badgeText) {
+            var b = (badgeText || '').toUpperCase();
+            if (b === 'WA') return { bg: '#dcfce7', fg: '#15803d' };
+            if (b === 'FB') return { bg: '#dbeafe', fg: '#1d4ed8' };
+            if (b === 'IG') return { bg: '#fce7f3', fg: '#be185d' };
+            if (b === 'YT') return { bg: '#fee2e2', fg: '#b91c1c' };
+            return { bg: '#eff6ff', fg: '#0b2240' };
+        }
+
+        function renderSocials(container) {
+            var socials = Array.isArray(appData.config.socials) ? appData.config.socials : [];
+
+            var html = '<div class="stack">' +
+                '<div>' +
+                    '<h2 class="section-title">RRSS</h2>' +
+                    '<p class="section-sub">Canales oficiales del Ejército de Salvación.</p>' +
+                '</div>';
+
+            socials.forEach(function (s) {
+                var pal = getBadgePalette(s.badge);
+                html += '<a href="' + escapeHtml(s.url || '#') + '" target="_blank" rel="noopener noreferrer" class="social-link">' +
+                    '<div style="display:flex; align-items:center; gap:12px; min-width:0;">' +
+                        '<div class="social-icon" style="background:' + pal.bg + '; color:' + pal.fg + ';">' + escapeHtml(s.badge || 'WEB') + '</div>' +
+                        '<div style="min-width:0;">' +
+                            '<div class="card-title">' + escapeHtml(s.name) + '</div>' +
+                            '<div class="card-meta">' + escapeHtml(s.desc || s.url) + '</div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<span style="color:#94a3b8; font-weight:800; flex-shrink:0;">&rarr;</span>' +
+                '</a>';
+            });
+
+            if (isAdmin()) {
+                html += '<section class="card card-navy-border stack">' +
+                    '<h3 class="card-title">Gestionar enlaces RRSS</h3>' +
+                    '<div class="stack" style="gap:6px;">' +
+                        socials.map(function (s) {
+                            return '<div class="schedule-item">' +
+                                '<div style="min-width:0;">' +
+                                    '<strong>' + escapeHtml(s.name) + '</strong>' +
+                                    '<div class="card-meta" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + escapeHtml(s.url) + '</div>' +
+                                '</div>' +
+                                '<button type="button" class="btn btn-danger-soft" onclick="deleteSocialLink(\'' + s.id + '\')">Quitar</button>' +
+                            '</div>';
+                        }).join('') +
+                    '</div>' +
+                    '<form onsubmit="handleAddSocialLink(event)" class="stack" style="gap:8px; margin-top:4px;">' +
+                        '<div class="form-grid-2">' +
+                            '<input type="text" id="new-soc-name" class="input" required placeholder="Nombre (ej. Instagram)">' +
+                            '<input type="text" id="new-soc-badge" class="input" maxlength="5" placeholder="Sigla (ej. IG)">' +
+                        '</div>' +
+                        '<input type="text" id="new-soc-desc" class="input" placeholder="Descripción corta">' +
+                        '<input type="url" id="new-soc-url" class="input" required placeholder="https://...">' +
+                        '<button type="submit" class="btn btn-secondary btn-full">Añadir enlace</button>' +
+                    '</form>' +
+                '</section>';
+            }
+
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        function handleAddSocialLink(e) {
+            e.preventDefault();
+            if (!isAdmin()) return;
+            var name = document.getElementById('new-soc-name').value.trim();
+            var badge = (document.getElementById('new-soc-badge').value || name.slice(0, 3)).trim().toUpperCase();
+            var desc = document.getElementById('new-soc-desc').value.trim() || 'Enlace oficial';
+            var url = document.getElementById('new-soc-url').value.trim();
+            if (!name || !url) return;
+
+            appData.config.socials.push({
+                id: 'soc-' + Date.now(),
+                name: name,
+                badge: badge,
+                desc: desc,
+                url: url
+            });
+            saveData();
+            renderCurrentView();
+            showToast('Enlace guardado');
+        }
+
+        function deleteSocialLink(id) {
+            if (!isAdmin()) return;
+            appData.config.socials = appData.config.socials.filter(function (s) { return s.id !== id; });
+            saveData();
+            renderCurrentView();
+            showToast('Enlace eliminado');
+        }
+
+        // =====================================================================
+        // 10. PANEL DE ADMINISTRACIÓN (Solo nivel Admin)
+        // =====================================================================
+        function renderAdminPanel() {
+            var c = appData.config;
+            var swatches = THEME_PALETTES.map(function (pal, idx) {
+                var active = c.themeIndex === idx;
+                return '<button type="button" class="color-swatch ' + (active ? 'active' : '') + '" onclick="selectThemeIndex(' + idx + ')" style="background:linear-gradient(135deg,' + pal.primary + ' 50%,' + pal.secondary + ' 50%);" title="' + escapeHtml(pal.name) + '">' +
+                    (active ? '&#10003;' : '') +
+                '</button>';
+            }).join('');
+
+            return '<section class="card card-accent-top stack">' +
+                '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+                    '<h3 class="card-title" style="color:var(--secondary);">Configuración del cuerpo</h3>' +
+                '</div>' +
+
+                '<div>' +
+                    '<span class="field-label">Logo / Escudo de portada (PNG o JPG)</span>' +
+                    '<div style="display:flex; align-items:center; gap:10px; padding:8px; background:#f8fafc; border:1px solid var(--border); border-radius:12px;">' +
+                        '<div class="crest-box" style="width:44px; height:44px;">' + getLogoMarkup() + '</div>' +
+                        '<div style="display:flex; flex-wrap:wrap; gap:6px;">' +
+                            '<input type="file" id="admin-logo-input" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden" onchange="handleCustomLogoFile(event)">' +
+                            '<button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById(\'admin-logo-input\').click()">Subir logo</button>' +
+                            (c.customLogoUrl ? '<button type="button" class="btn btn-danger-soft" onclick="restoreDefaultCrest()">Restaurar escudo</button>' : '') +
+                        '</div>' +
+                    '</div>' +
+                '</div>' +
+
+                '<div>' +
+                    '<span class="field-label">Colores institucionales</span>' +
+                    '<div style="display:flex; gap:10px;">' + swatches + '</div>' +
+                '</div>' +
+
+                '<form onsubmit="saveAdminConfig(event)" class="stack" style="gap:8px;">' +
+                    '<div>' +
+                        '<label class="field-label">Título principal</label>' +
+                        '<input type="text" id="admin-cfg-title" class="input" required value="' + escapeHtml(c.title) + '">' +
+                    '</div>' +
+                    '<div>' +
+                        '<label class="field-label">Subtítulo</label>' +
+                        '<input type="text" id="admin-cfg-subtitle" class="input" value="' + escapeHtml(c.subtitle) + '">' +
+                    '</div>' +
+                    '<div>' +
+                        '<label class="field-label">Dirección</label>' +
+                        '<input type="text" id="admin-cfg-address" class="input" required value="' + escapeHtml(c.address) + '">' +
+                    '</div>' +
+                    '<div class="form-grid-2">' +
+                        '<div>' +
+                            '<label class="field-label">PIN Colaborador</label>' +
+                            '<input type="text" id="admin-cfg-collab-pin" class="input" maxlength="8" value="' + escapeHtml(appData.collabPin) + '">' +
+                        '</div>' +
+                        '<div>' +
+                            '<label class="field-label">PIN Administrador</label>' +
+                            '<input type="text" id="admin-cfg-admin-pin" class="input" maxlength="8" value="' + escapeHtml(appData.adminPin) + '">' +
+                        '</div>' +
+                    '</div>' +
+                    '<button type="submit" class="btn btn-secondary btn-full">Guardar configuración</button>' +
+                '</form>' +
+
+                '<button type="button" class="btn btn-danger-soft btn-full" onclick="resetFactoryData()">Restablecer datos iniciales</button>' +
+            '</section>';
+        }
+
+        function handleCustomLogoFile(e) {
+            if (!isAdmin()) return;
+            var file = e.target.files && e.target.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function (ev) {
+                appData.config.customLogoUrl = ev.target.result;
+                saveData();
+                applyThemeAndHeader();
+                renderCurrentView();
+                showToast('Logo actualizado');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function restoreDefaultCrest() {
+            if (!isAdmin()) return;
+            appData.config.customLogoUrl = '';
+            saveData();
+            applyThemeAndHeader();
+            renderCurrentView();
+            showToast('Escudo oficial restaurado');
+        }
+
+        function selectThemeIndex(idx) {
+            if (!isAdmin()) return;
+            appData.config.themeIndex = idx;
+            saveData();
+            applyThemeAndHeader();
+            renderCurrentView();
+            showToast('Colores actualizados');
+        }
+
+        function saveAdminConfig(e) {
+            e.preventDefault();
+            if (!isAdmin()) return;
+            appData.config.title = document.getElementById('admin-cfg-title').value.trim() || 'Ejército de Salvación · Cuerpo de Valdemoro';
+            appData.config.subtitle = document.getElementById('admin-cfg-subtitle').value.trim();
+            appData.config.address = document.getElementById('admin-cfg-address').value.trim() || 'C/ Bretón de los Herreros 10, Valdemoro';
+
+            var newCollabPin = document.getElementById('admin-cfg-collab-pin').value.trim();
+            var newAdminPin = document.getElementById('admin-cfg-admin-pin').value.trim();
+            if (newCollabPin.length >= 4 && newCollabPin !== newAdminPin) appData.collabPin = newCollabPin;
+            if (newAdminPin.length >= 4 && newAdminPin !== newCollabPin) appData.adminPin = newAdminPin;
+
+            saveData();
+            applyThemeAndHeader();
+            renderCurrentView();
+            showToast('Configuración guardada');
+        }
+
+        // =====================================================================
+        // 11. UTILIDADES Y ARRANQUE
+        // =====================================================================
+        var toastTimeout = null;
+        function showToast(text) {
+            try {
+                var el = document.getElementById('toast');
+                if (!el) return;
+                el.textContent = text;
+                el.classList.add('show');
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(function () {
+                    el.classList.remove('show');
+                }, 2200);
+            } catch (e) {}
+        }
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function startApp() {
+            try {
+                applyThemeAndHeader();
+                switchTab('cover');
+            } catch (err) {
+                window.onerror(err && err.message ? err.message : 'Error al iniciar la aplicación');
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', startApp);
+        } else {
+            startApp();
+        }
+    </script>
+</body>
+</html>
