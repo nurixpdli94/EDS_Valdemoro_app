@@ -1955,4 +1955,40 @@
         }
     </script>
 </body>
+
+    <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import {
+    getFirestore, doc, getDoc, setDoc, onSnapshot
+  } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBCtL_ykHuP2wv2471CEiNUp7sAtZ8lVZU",
+    authDomain: "eds-valdemoro-app.firebaseapp.com",
+    projectId: "eds-valdemoro-app",
+    storageBucket: "eds-valdemoro-app.firebasestorage.app",
+    messagingSenderId: "360340145670",
+    appId: "1:360340145670:web:db9a71e80c8586e686a587",
+    measurementId: "G-DS4HJV0MGK"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const docRef = doc(db, "cuerpos", "valdemoro_v14");
+
+  window.cloudSave = async function (payload) {
+    await setDoc(docRef, payload, { merge: true });
+  };
+
+  window.subscribeCloud = function (onRemoteData) {
+    return onSnapshot(docRef, (snap) => {
+      if (snap.exists()) onRemoteData(snap.data());
+    });
+  };
+
+  const initialSnap = await getDoc(docRef);
+  if (!initialSnap.exists() && window.appData) {
+    await setDoc(docRef, window.appData);
+  }
+</script>
 </html>
